@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/pg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <!-- TITLE -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="NEW 20260425 OBS"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:padding="10dp"
+            android:background="#9166DE"
+            android:textColor="#000000" />
+
+        <!-- NAME -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <TextView
+                android:layout_width="110dp"
+                android:layout_height="48dp"
+                android:text="Name"
+                android:gravity="center_vertical"
+                android:background="#BFDDF0"
+                android:padding="8dp"
+                android:textStyle="bold"/>
+
+            <EditText
+                android:id="@+id/et_name"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="48dp"
+                android:hint="Enter Name"
+                android:background="#BFDDF0"
+                android:padding="8dp"/>
+        </LinearLayout>
+
+        <!-- BIRTH DATE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <TextView
+                android:layout_width="110dp"
+                android:layout_height="48dp"
+                android:text="Birth Date"
+                android:gravity="center_vertical"
+                android:background="#BFDDF0"
+                android:padding="8dp"
+                android:textStyle="bold"/>
+
+            <EditText
+                android:id="@+id/et_birth"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="48dp"
+                android:hint="DD/MM/YYYY"
+                android:background="#BFDDF0"
+                android:padding="8dp"/>
+        </LinearLayout>
+
+        <!-- AGE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <Button
+                android:id="@+id/btn_calc_age"
+                android:layout_width="140dp"
+                android:layout_height="48dp"
+                android:text="CALCULATE AGE"/>
+
+            <TextView
+                android:id="@+id/tv_age"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Age: -- years -- days"
+                android:gravity="center_vertical"
+                android:paddingStart="10dp"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <!-- LMP -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:layout_width="170dp"
+                android:layout_height="48dp"
+                android:text="LMP (Last menstrual starting day)"
+                android:background="#BFDDF0"
+                android:padding="8dp"
+                android:textStyle="bold"/>
+
+            <EditText
+                android:id="@+id/et_lmp"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="48dp"
+                android:hint="DD/MM/YYYY"
+                android:background="#BFDDF0"
+                android:padding="8dp"/>
+        </LinearLayout>
+
+        <!-- EDD -->
+        <Button
+            android:id="@+id/btn_calc_edd"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="CALCULATE Expected Date by LMP (EDD)"/>
+
+        <TextView
+            android:id="@+id/tv_edd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="EDD by LMP: --"
+            android:padding="10dp"
+            android:background="#E6F2FF"
+            android:textStyle="bold"/>
+
+        <!-- USS -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:layout_width="150dp"
+                android:layout_height="48dp"
+                android:text="USS EDD if available Scan delivery date"
+                android:background="#BFDDF0"
+                android:padding="8dp"
+                android:textStyle="bold"/>
+
+            <EditText
+                android:id="@+id/et_uss_edd"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="48dp"
+                android:hint="DD/MM/YYYY"
+                android:background="#BFDDF0"
+                android:padding="8dp"/>
+        </LinearLayout>
+
+        <!-- COMPARE -->
+        <Button
+            android:id="@+id/btn_compare"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="COMPARE EDD"/>
+
+        <TextView
+            android:id="@+id/tv_diff"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Difference: -- days"
+            android:padding="10dp"
+            android:background="#FFF3CD"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tv_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Note: If difference > 4 days, contact doctor"
+            android:padding="10dp"
+            android:background="#FFF3CD"
+            android:textStyle="bold"/>
+
+        <!-- RADIO -->
+        <RadioGroup
+            android:id="@+id/radio_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rb_lmp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LMP"/>
+
+            <RadioButton
+                android:id="@+id/rb_uss"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="USS"/>
+        </RadioGroup>
+
+        <!-- VISITS -->
+        <Button android:id="@+id/btn_visits"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="NEXT VISITS"/>
+
+        <TextView android:id="@+id/tv_6_8"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="6–8 Weeks"/>
+
+        <TextView android:id="@+id/tv_8_12"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="8–12 Weeks"/>
+
+        <TextView android:id="@+id/tv_20_22"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="20–22 Weeks"/>
+
+        <TextView android:id="@+id/tv_26_28"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="26–28 Weeks"/>
+
+        <TextView android:id="@+id/tv_28_36"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="28–36 Weeks"/>
+
+        <TextView android:id="@+id/tv_36_plus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="36+ Weeks"/>
+
+        <Button
+            android:id="@+id/btn_home"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="40 WEEK"/>
+
+        <Button
+            android:id="@+id/btn_after"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="AFTER DELIVERY"/>
+
+    </LinearLayout>
+</ScrollView>
